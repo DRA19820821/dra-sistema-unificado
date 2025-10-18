@@ -1,0 +1,45 @@
+
+# PLACEHOLDER - Implementar conforme artefato exemplo.yaml
+projeto:
+  nome: "Exemplo"
+  area_conhecimento: "Direito Constitucional"
+  radical_arquivo: "dConst"
+  pasta_saida_guias: "./output/guias"
+  pasta_saida_mapas: "./output/mapas"
+
+topicos:
+  - "Direitos Fundamentais"
+  - "Organização do Estado"
+
+modelos_guias:
+  gerador:
+    provedor: "anthropic"
+    modelo: "claude-sonnet-4-5-20250929"
+    temperatura: 0.7
+    max_tokens: 8000
+  revisor:
+    provedor: "anthropic"
+    modelo: "claude-opus-4-20250514"
+    temperatura: 0.3
+    max_tokens: 2048
+
+modelos_mapas:
+  divisor:
+    provedor: "anthropic"
+    modelo: "claude-sonnet-4-5-20250929"
+  gerador:
+    provedor: "anthropic"
+    modelo: "claude-sonnet-4-5-20250929"
+  revisor:
+    provedor: "anthropic"
+    modelo: "claude-opus-4-20250514"
+
+processamento:
+  max_paralelo: 3
+  max_tentativas_revisao: 3
+  delay_retry: 5
+
+prompts:
+  guias:
+    gerador: "prompts/guias_gerador.txt"
+    revisor: "prompts/guias_revisor.txt"
